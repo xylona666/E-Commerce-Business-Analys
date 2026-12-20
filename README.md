@@ -15,7 +15,7 @@ It answers eight business questions about an online clothing shop, using 180K or
 
 ```bash
 python3.12 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements-dev.txt   # app + pytest
 python build_db.py        # loads the CSVs, builds the tables, checks the data
 streamlit run app.py      # opens the dashboard
 pytest -q                 # every query runs and returns rows

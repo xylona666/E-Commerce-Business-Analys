@@ -1,14 +1,18 @@
 name: ci
 on: [push, pull_request]
+permissions:
+  contents: read
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -r requirements.txt pytest
+      - run: pip install -r requirements-dev.txt
       - name: Build database and run data-quality checks
         run: python build_db.py
       - run: pytest -q

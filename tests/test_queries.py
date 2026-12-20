@@ -1,6 +1,9 @@
 """Every business-question query must run on the built database and return rows."""
 from pathlib import Path
 
+import subprocess
+import sys
+
 import duckdb
 import pytest
 
@@ -8,11 +11,16 @@ ROOT = Path(__file__).resolve().parents[1]
 QUERIES = sorted((ROOT / "sql").glob("q*.sql"))
 
 
+def test_all_eight_questions_have_a_query():
+    assert [q.name.split("_")[0] for q in QUERIES] == [f"q{i}" for i in range(1, 9)]
+
+
 @pytest.fixture(scope="session")
 def con():
     db = ROOT / "shop.duckdb"
     if not db.exists():
-        pytest.skip("run `python build_db.py` first")
+        # Build it rather than skip, so a fresh checkout can't pass without running anything.
+        subprocess.run([sys.executable, "build_db.py"], cwd=ROOT, check=True)
     with duckdb.connect(str(db), read_only=True) as c:
         yield c
 
