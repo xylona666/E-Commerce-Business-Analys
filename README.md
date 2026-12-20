@@ -1,7 +1,11 @@
 # Online Shop Analytics
 
+[![ci](https://github.com/xylona666/E-Commerce-Business-Analys/actions/workflows/ci.yml/badge.svg)](https://github.com/xylona666/E-Commerce-Business-Analys/actions/workflows/ci.yml)
+
 A small end-to-end analytics project: raw CSV files → SQL data model → interactive dashboard.
 It answers eight business questions about an online clothing shop, using 180K order items from 2019 to 2023.
+
+**Tech stack:** SQL (DuckDB) · Python · pandas · Streamlit · Plotly · Power BI · pytest · GitHub Actions
 
 ![Overview tab](docs/dashboard.png)
 
@@ -14,6 +18,7 @@ python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python build_db.py        # loads the CSVs, builds the tables, checks the data
 streamlit run app.py      # opens the dashboard
+pytest -q                 # every query runs and returns rows
 ```
 
 ## What I found
@@ -42,6 +47,7 @@ data/raw/*.csv ──build_db.py──> shop.duckdb ──sql/q1..q8──> app.
 | `sql/00_model.sql` | Cleaning rules and the star schema: one fact table, two dimension tables |
 | `sql/q1…q8` | One query per business question |
 | `app.py` | Runs the queries and draws the charts, in three tabs: Overview, Products, Customers |
+| `tests/` | Runs all eight queries against the built database; CI rebuilds the database on every push |
 | `export_powerbi.py` | Optional: exports the star schema as CSV files for Power BI |
 
 ## Data issues and decisions
